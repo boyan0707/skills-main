@@ -1,0 +1,5 @@
+interface:
+  display_name: "Paper Polish"
+  short_description: "Revise, redraw, compile and page-check a LaTeX paper"
+policy:
+  allow_implicit_invocation: false
