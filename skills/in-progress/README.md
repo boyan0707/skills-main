@@ -17,4 +17,4 @@ npx skills@latest add mattpocock/skills --skill=<name>
 - **[software-factory](./software-factory/SKILL.md)**: Shared language for designing a software factory: the tasks it runs and the services it plugs into. Call it alongside a grilling session. User-invoked.
 - **[ea](./ea/SKILL.md)**: Your executive assistant: hand it anything, it remembers what it learns, and you never manage its context. User-invoked.
 - **[perfect-docs](./perfect-docs/SKILL.md)**: The target state for a library's docs site: quick starts, Learn, Guides and Reference, one home per fact, concepts in learning-graph order, every code example checked against the source, every export covered, rigorous cross-links and redirects.
-- **[paper-polish](./paper-polish/SKILL.md)**: Revise a LaTeX paper project in place: tighten layout, regenerate figures from data, fix prose, compile, and page-check the PDF. User-invoked.
+- **[paper-polish](./paper-polish/SKILL.md)**: Audit or revise a LaTeX paper within the author's scope, trace claims to evidence, rebuild and page-check the PDF. User-invoked.

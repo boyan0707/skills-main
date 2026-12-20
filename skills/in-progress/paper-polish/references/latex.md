@@ -1,32 +1,32 @@
-# LaTeX layout checklist
+# LaTeX layout and build checklist
 
-What "tight but readable" means for a course paper, and what counts as a clean build.
+## Layout at the intended page and column size
 
-## Page and spacing
+- Honor the required class, margins, typography and spacing. For an unspecified journal style, use black for titles, headings, body, equations, tables and running heads. Skip decorative banners, colored headings, conclusion cards and contents-page covers.
+- Check paragraph, display, caption and float spacing (including `\textfloatsep`, `\intextsep` and `\floatsep`). Leave useful whitespace. Fix distracting gaps from queued floats without forcing every page to fill.
+- Keep each float near its first mention with its caption. Choose placement from rendered pages, using options such as `[t]`, `[tb]`, `[htbp]` or a local `\FloatBarrier`. Avoid blanket `[H]`, `\newpage` or `\clearpage`.
+- Prefer `booktabs` where allowed. Align decimals and units. Group or split long tables with repeated headers rather than shrinking the type.
 
-- Check margins, line spacing, paragraph spacing, display-math spacing, caption spacing, and float parameters (`\textfloatsep`, `\intextsep`, `\floatsep`, `\abovecaptionskip`). Tighten slightly; stay readable.
-- If the course fixes the template's margins or font size, leave them alone.
+## Check the final build
 
-## Floats and pages
+Use the project's documented engine and bibliography steps. For a final build, create a marker file immediately before compiling in a clean output directory. Capture the actual build status even if compilation fails. With multiple passes, stop on any failing step and rerun until citations and references settle.
 
-- Do not apply `[H]`, `\newpage`, or `\clearpage` as a blanket fix. Pick float placement (`[t]`, `[tb]`, `[htbp]`, `\FloatBarrier`) from how the pages actually fill, so each figure or table sits near its first mention and its caption.
-- No large blank gaps caused by queued floats, except the natural slack on the last page.
-- Long tables: side by side, grouped, or split across pages with repeated headers (`longtable`). Never squeeze below readability.
+Example in a disposable project copy, using a POSIX shell and the absolute path to this skill in `SKILL_DIR`:
 
-## Tables
+```sh
+mkdir build && touch build/start || exit 1
+status=0
+latexmk -xelatex -halt-on-error -outdir=build main.tex || status=$?
+python "$SKILL_DIR/scripts/check_texlog.py" build/main.log \
+  --build-exit-code "$status" --pdf build/main.pdf --since build/start
+```
 
-- `booktabs` style throughout: no vertical rules, no double rules.
-- Consistent units and decimal places within and across tables; align numbers by decimal point.
-- No duplication of what the prose already states. Move detail to the text or cut it.
+Adapt the paths and command to the project. The checker requires a complete output summary, a zero build status and log and PDF files newer than the marker in this example. It checks the PDF header only. Open and render the actual file before accepting it. Never reuse an earlier PDF as evidence of this build.
 
-## Captions
+For a log-only audit, run `python "$SKILL_DIR/scripts/check_texlog.py" main.log`. This cannot establish the build status or PDF freshness. The default rejects errors, incomplete logs, missing glyphs, unresolved references or citations (including summaries), duplicate labels and overfull boxes. Review other warnings by category. Use `--all` to fail on any warning.
 
-- State the panel content, symbols, and necessary experimental conditions. Keep detailed discussion in the prose, not the caption.
-- Remove repetition across in-figure text, caption, and body.
+## Inspect every rendered page
 
-## Build
-
-- Run XeLaTeX or latexmk until cross-references stabilise.
-- Zero errors, zero unresolved references or citations, zero duplicate labels, zero overfull boxes.
-- Confirm fonts are embedded in the final PDF.
-- Report counts from `scripts/check_texlog.py`, not from the build's exit code.
+- Confirm page count and font embedding (for example, with `pdfinfo` and `pdffonts`). Render every page and check for missing symbols, clipping, poor figure resolution, overlapping labels, table breaks, misplaced captions and float gaps.
+- Read across column and page breaks. No float should interrupt a sentence or separate an equation from the definitions immediately following it.
+- Rebuild and recheck after repairs. In audit mode, report the page and problem without editing.

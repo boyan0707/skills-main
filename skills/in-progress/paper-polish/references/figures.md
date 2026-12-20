@@ -1,25 +1,18 @@
 # Figure checklist
 
-Regenerate every figure from raw data through the plotting scripts. Never scale or decorate existing raster images.
+## Decide what can be redrawn
 
-## Style
+- With data and scripts, regenerate plots in the documented order within scope. Preserve inputs and output paths. Prefer vector PDF for line art and a 300 dpi PNG from the same run where needed, subject to the target's specifications.
+- For photos, scans and raster-only sources, retain the originals. Identify any values or curves you cannot verify. Never invent points, retouch evidence or trace a curve just to produce a vector file.
 
-- Take the restraint of Nature and Science figure guidance, not their templates: no long titles, heavy borders, gridlines, shadows, decoration, or repeated legends.
-- One sans-serif family throughout; final printed font size readable at the paper's actual insert width.
-- Multi-panel figures: consistent bold lowercase panel letters.
-- Colorblind-safe palette; line style, marker shape, or hatching keeps series distinguishable in grayscale.
-- Consistent axis names, units, significant digits, line widths, and marker sizes.
+## Set a visual convention before the first plot
 
-## Content
+- Follow the target's rules for size, typography and panel labels. Otherwise, use one legible sans-serif family and consistent bold lowercase panel letters.
+- For journals, start with black and one muted accent. Map each color consistently to a quantity, series or object. Add colors when necessary and distinguish series with line styles, markers, hatching or direct labels as well.
+- Keep axis names, units, precision, line weights and marker sizes consistent. Avoid decorative titles, heavy frames, shadows and repeated legends.
 
-- Add information only where the data support it: reference values, sample size, ratios, distributions, raw versus corrected results. Never add error bars, significance markers, or statistics without a basis.
-- Use direct labels and zoomed insets for key peaks, outliers, and fit detail.
-- No overlap among legends, ticks, annotations, and insets. Check at final insertion size.
-- Figure text and annotations must match the CSV the script wrote, and the captions, tables, and prose must match the same numbers.
+## Inspect at final column width
 
-## Output
-
-- Vector PDF and 300 dpi PNG from the same script run.
-- Fonts embedded, math symbols render correctly.
-- Keep the project's reproducible output paths; do not change raw data or raw audio.
-- Consulting Nature's figure guide or SciencePlots for style is fine, but do not cite them or add unrelated references.
+- Check color and grayscale versions at the actual printed size. Verify embedded fonts, symbols, contrast, labels, ticks, legends and insets. Ensure annotations cover neither curves nor each other.
+- Include sample sizes, reference lines, uncertainty or significance only when supported. Check annotations against the verified source and rendered text.
+- Make captions readable on their own. Identify panels, variables, units, series, symbols and necessary conditions. Leave the interpretation in the text.

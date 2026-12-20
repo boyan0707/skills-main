@@ -1,25 +1,16 @@
-# Prose checklist
+# Manuscript and prose checklist
 
-Write like a real science or maths lab report: state method and observation first, then result and interpretation.
+## Choose the manuscript conventions
 
-## Keep
+Use the requested genre even when the draft resembles another. Keep binding requirements visible. If two conflict, clarify before dropping required content.
 
-- Prefer "object + action + result" sentences.
-- Keep idea cards, experiment reflections, and necessary first-person learning notes. It should still read as a serious student course paper, not a disguised journal article.
-- Tie each limitation to specific data ranges, algorithm assumptions, or parameter choices.
+- **journal**: follow the target journal's current official author instructions. Without a named journal, use a restrained research article. State the question, method, evidence and limits. Omit decorative covers, contest-style summaries and contents pages unless required. Never invent a journal, volume, issue, authorship, funding or DOI.
+- **course**: preserve the rubric, including required idea cards, reflections, division of work, learning notes and AI records. Keep the student's own voice and genuine first-person observations. Do not remove a graded section to imitate a journal.
+- **mcm**: use the rules for the specified contest and year. Check the summary sheet, anonymity (including PDF metadata), page limits, what counts toward them and appendix rules. Flag unavailable requirements instead of assuming last year's rules.
+- **preserve**: keep the draft's structure, tone, typography and conventions. Fix local inconsistencies within scope.
 
-## Cut
+## Edit only where permitted
 
-- Empty openers and closers ("众所周知", "具有重要意义"), and any sentence carrying no information.
-- Template, spoken, and over-defensive phrasing: self-justifying notes about what you or an AI judged or did not use, and slang such as "翻车", "发言权", "完整链路", "最危险的不是".
-- Repeated conclusions and generic disclaimers.
-- Unsupported causal claims and overgeneralisation.
-
-## AI collaboration record
-
-- Keep only real, key suggestions, checks, and edits. Do not replay the debate about human versus AI contribution.
-
-## Facts stay fixed
-
-- Never invent references, experiments, personal experience, or AI conversations.
-- Do not add citations to pad the reference list.
+- Prefer concrete sentences that name the object, action and result. Distinguish observation, inference and proof. Keep limitations next to the claim and identify relevant data ranges or assumptions.
+- Cut empty openers such as “众所周知”, repeated conclusions, slang and generic disclaimers. Keep necessary explanations and uncertainty.
+- Preserve genuine collaboration records. Summarize actual suggestions, checks and edits in the required format. Never invent a conversation or pad the references.

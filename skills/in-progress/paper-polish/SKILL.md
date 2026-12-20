@@ -1,44 +1,42 @@
 ---
 name: paper-polish
-description: "Bring a LaTeX paper project to a submittable state: tighten layout, regenerate figures from data, fix prose, compile, and page-check the PDF."
+description: "Audit or revise a LaTeX paper within the author's scope, check claims against evidence, rebuild, and inspect every PDF page."
 disable-model-invocation: true
 ---
 
 # Paper Polish
 
-Revise the paper project in the current directory **in place**. Do not stop at a list of suggestions or sample code: the deliverable is changed sources, regenerated figures, a rebuilt PDF, and a report.
+## 1. Set the brief before editing
 
-Extra instructions from the user ("check only", "layout only", "figures only", a specific section) narrow the scope and win over anything below. When the user asks for a check with no edits, modify nothing and produce the report from what you find.
+Identify the target requirements, available sources and two **independent** choices. Follow the user's explicit choices. Ask only when ambiguity would change the research or a required deliverable.
 
-## Ground rules
+- **Manuscript**: `journal`, `course`, `mcm` or `preserve`. Infer from the template, rubric, contest rules or draft. With weak evidence, use `preserve`. Read [language.md](references/language.md) for what to keep. Target requirements override general style preferences.
+- **Permission**: choose the narrowest scope that fits the request. A genre never grants permission to change the science. Respect narrower limits such as figures only or a single section throughout, including delivery.
 
-- Keep the research question, method, core results, and required sections. Never swap the algorithm, edit data, or invent a conclusion.
-- One source of truth for numbers: raw data, then the CSV the plotting script writes, then prose, captions, and tables. When they disagree, fix the later ones to match the script and data. If the script itself contradicts the data, or a claim is scientifically wrong, fix it and list the issue separately in the report.
-- Never invent references, experiments, personal experience, or AI conversations.
-- Aim for clear, compact, readable. Never shrink fonts, figures, or line spacing just to cut pages, and never delete results to shorten.
-- Do not change raw audio or other experimental inputs.
+| Permission | Allowed work |
+| --- | --- |
+| `audit` | Inspect and report only. Write nothing to the project. Use a disposable copy outside it for any builds, reruns or renders. |
+| `layout` | Change presentation only. Keep wording, data, algorithms, results and interpretations intact. |
+| `polish` (ordinary revision) | Edit prose, figures and layout in place. Preserve the research question, method, substantive results and conclusions. Flag scientific conflicts for the author. |
+| `extend` | Only with explicit authorization, carry out the specified new research. Distinguish additions and independent calculations from the original work. |
 
-## 1. Survey before editing
+Locate the root file, build command, template, scripts, inputs and generated outputs. Record tool versions and a baseline build where possible. Preserve unrelated edits and all original inputs, including raw audio. With only DOCX or PDF, auditing is possible but editing requires conversion or reconstruction. Establish that scope before proceeding. Without original code, label new calculations as independent.
 
-- Find the LaTeX root, the build command (XeLaTeX or latexmk), every plotting script, the data it reads, and the outputs it writes. Confirm the toolchain is installed and note its versions.
-- Read the sources, scripts, and data before changing anything. Run the current build once to record a baseline.
-- If the project is a git repository, leave unrelated working-tree changes alone.
+## 2. Check the science before choosing figures or layout
 
-## 2. Fix in dependency order
+Use [scientific-integrity.md](references/scientific-integrity.md) to trace the 3 to 5 central claims to evidence and limits. Resolve provenance before propagating numbers. Keep unresolved conflicts visible. Never invent data, references, personal experiences or AI exchanges.
 
-1. **Data and scripts first.** Run the analysis and plotting pipeline in its documented order to regenerate outputs. The CSV the script writes is the numeric benchmark for everything downstream.
-2. **Figures.** Regenerate every figure from raw data through its script; never rescale or retouch existing bitmaps. Full rules in [references/figures.md](references/figures.md).
-3. **LaTeX layout.** Page setup, spacing, floats, tables, captions. Full rules in [references/latex.md](references/latex.md).
-4. **Prose.** Rewrite as a real science or maths lab report; keep the author's genuine student voice. Full rules in [references/language.md](references/language.md).
+## 3. Work within scope
 
-## 3. Verify, repair, repeat
+For an audit, apply these as checks and return findings. For edits, change the actual sources, then regenerate the affected outputs.
 
-- Rebuild with XeLaTeX or latexmk until cross-references settle. Run `python scripts/check_texlog.py <path-to-.log>` (from this skill's directory, or the full path to it) for errors, warnings by category, overfull boxes, unresolved references, and duplicate labels. Expect zero errors, zero unresolved references or citations, zero duplicate labels, and zero overfull boxes.
-- Render every page to an image and inspect each one: figure sharpness, overlap inside figures, table breaks, caption placement, and blank gaps left by queued floats. Anything wrong sends you back to step 2. A clean compile is not a pass. The only acceptable blank space is the natural slack on the last page.
-- Cross-check numbers explicitly across raw data, the script CSV, figure annotations, tables, captions, and prose. Do not assume they agree.
-- Check font embedding in the final PDF (for example with `pdffonts`).
-- Sync the root-level PDF, README, page count, figure and table counts, and reproduction steps with the rebuilt results.
+1. Rerun the documented analysis where available. Verify inputs, units, rounding and repeated values across derivations, calculations, tables, plots, captions and prose.
+2. Choose a consistent visual style before redrawing. Follow [figures.md](references/figures.md) for data-backed plots, original images and print checks.
+3. Apply [language.md](references/language.md) to structure and prose. Keep required sections and qualifications.
+4. Follow [latex.md](references/latex.md) for layout and the final build. Never cut results or sacrifice readability to fit a page count.
 
-## 4. Report
+## 4. Verify and deliver
 
-Follow [references/report.md](references/report.md) and write in the user's language.
+Check the compiler status, complete log and fresh PDF together. Confirm embedded fonts, render and inspect **every page**, and repeat affected checks after each fix. Recheck the values in the rendered paper.
+
+For a full revision, deliver the updated sources, current PDF and a source archive tested in an empty directory. Follow [report.md](references/report.md) for packaging and the brief reply in the user's language. Lead with the finished PDF link and absolute path when produced. Mark missing checks as unverified.
